@@ -1,0 +1,73 @@
+/* ── Stage ───────────────────────────────────────────────────────────────── */
+.stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* ── Demo card ───────────────────────────────────────────────────────────── */
+.card {
+  width: 60%;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.cardBody {
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cardRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+}
+
+.cardKey {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  width: 56px;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+.cardVal {
+  font-size: var(--text-sm);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── Replay button ───────────────────────────────────────────────────────── */
+.replayBtn {
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  z-index: 10;
+  background: rgba(0 0 0 / 0.3);
+  border: 1px solid rgba(255 255 255 / 0.12);
+  border-radius: var(--radius-sm);
+  color: rgba(255 255 255 / 0.6);
+  font-size: var(--text-sm);
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+  opacity: 0.25;
+  transition: opacity var(--duration-fast) var(--ease-out);
+  backdrop-filter: blur(4px);
+}
+
+.stage:hover .replayBtn { opacity: 1; }

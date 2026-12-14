@@ -1,0 +1,230 @@
+/* ── Terminal panel ──────────────────────────────────────────────────────── */
+.terminal {
+  width: 100%;
+  max-width: var(--max-w);
+  background: var(--prompt-bg);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255 255 255 / 0.13);
+  border-bottom-color: rgba(212 160 23 / 0.2);
+  overflow: hidden;
+}
+
+.terminalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid rgba(255 255 255 / 0.1);
+}
+
+.terminalLabel {
+  font-size: var(--text-xs);
+  color: var(--prompt-text);
+  letter-spacing: 0.06em;
+}
+
+.resetBtn {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--prompt-dim);
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.resetBtn:hover {
+  color: var(--prompt-text);
+}
+
+/* ── Terminal body ────────────────────────────────────────────────────────── */
+.terminalBody {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.terminalHint {
+  font-size: var(--text-sm);
+  color: var(--prompt-dim);
+  line-height: 1.5;
+  margin-bottom: var(--space-2);
+}
+
+/* ── Prompt row ──────────────────────────────────────────────────────────── */
+.promptRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.promptPrefix {
+  font-size: var(--text-md);
+  color: var(--prompt-cursor);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.promptInput {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: var(--text-md);
+  color: var(--prompt-text);
+  caret-color: var(--prompt-cursor);
+  line-height: 1.5;
+}
+
+.promptInput::placeholder {
+  color: var(--prompt-dim);
+}
+
+/* Blinking cursor is supplied by the browser caret, but we can enhance it */
+.promptInput:focus {
+  caret-shape: block;
+}
+
+.generateBtn {
+  background: none;
+  border: 1px solid rgba(255 255 255 / 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--prompt-cursor);
+  font-size: var(--text-base);
+  padding: 2px 8px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.generateBtn:hover {
+  border-color: var(--prompt-cursor);
+  color: var(--prompt-cursor);
+}
+
+/* ── Error message ───────────────────────────────────────────────────────── */
+.errorMsg {
+  font-size: var(--text-sm);
+  color: #e57373;
+  margin-top: var(--space-2);
+  line-height: 1.4;
+}
+
+/* ── Output area ─────────────────────────────────────────────────────────── */
+.outputArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.submittedBrief {
+  font-size: var(--text-md);
+  color: var(--prompt-text);
+}
+
+/* ── Status line ─────────────────────────────────────────────────────────── */
+.statusLine {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-1);
+}
+
+.statusText {
+  font-size: var(--text-xs);
+  color: var(--prompt-dim);
+  letter-spacing: 0.08em;
+}
+
+/* ── Strategy text ───────────────────────────────────────────────────────── */
+.strategyText {
+  font-size: var(--text-sm);
+  color: var(--prompt-dim);
+  line-height: 1.6;
+  padding-left: calc(var(--space-3) + var(--text-md));
+}
+
+/* ── Seed rows ───────────────────────────────────────────────────────────── */
+.seedGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: calc(var(--space-3) + var(--text-md));
+}
+
+.seedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.seedLabel {
+  font-size: var(--text-sm);
+  color: var(--prompt-dim);
+  width: 72px;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+.seedHex {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.seedSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Loading dots ────────────────────────────────────────────────────────── */
+.loadingDots {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--prompt-dim);
+  padding-left: calc(var(--space-3) + var(--text-md));
+  letter-spacing: 0.03em;
+}
+
+/* ── Example chips ───────────────────────────────────────────────────────── */
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid rgba(255 255 255 / 0.1);
+}
+
+.examplesLabel {
+  font-size: var(--text-xs);
+  color: var(--prompt-text);
+  letter-spacing: 0.04em;
+  margin-right: var(--space-1);
+  flex-shrink: 0;
+}
+
+.exampleChip {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--prompt-dim);
+  background: rgba(255 255 255 / 0.01);
+  border: 1px solid rgba(255 255 255 / 0.08);
+  border-radius: var(--radius-sm);
+  padding: 3px 10px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+}
+
+.exampleChip:hover {
+  color: var(--prompt-text);
+  border-color: rgba(255 255 255 / 0.18);
+  background: rgba(255 255 255 / 0.07);
+}

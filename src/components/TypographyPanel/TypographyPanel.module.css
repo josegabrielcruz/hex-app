@@ -1,0 +1,240 @@
+.panel {
+  width: 100%;
+  max-width: var(--max-w);
+}
+
+/* ── Section header (reusable pattern) ───────────────────────────────────── */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+  border-left: 2px solid var(--accent);
+  margin-bottom: var(--space-6);
+}
+
+.sectionHeaderGap {
+  margin-top: var(--space-7);
+}
+
+.sectionAddr {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.sectionTitle {
+  font-size: var(--text-sm);
+  color: var(--text);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sectionRule { display: none; }
+
+/* ── Font selectors ──────────────────────────────────────────────────────── */
+.fontSelectors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.fontRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.fontLabel {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+  width: 56px;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+.fontSelect {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
+  max-width: 220px;
+}
+
+.fontSelect:hover { border-color: var(--border-2); }
+.fontSelect:focus { outline: 1px solid var(--accent); outline-offset: 2px; border-color: var(--border-2); }
+
+.fontValue {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+}
+
+/* ── Type scale ──────────────────────────────────────────────────────────── */
+.typeScale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden;
+}
+
+.typeRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  min-height: 1.2em;
+}
+
+.typeMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  width: 56px;
+  flex-shrink: 0;
+}
+
+.typeStep {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.typePx {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+}
+
+.typeSample {
+  flex: 1;
+  line-height: 1.2;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: font-family var(--duration-slow) var(--ease-out);
+}
+
+/* ── Spacing meta ────────────────────────────────────────────────────────── */
+.spacingMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.spacingMetaItem {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.spacingMetaDot {
+  color: var(--text-4);
+}
+
+/* ── Spacing scale ───────────────────────────────────────────────────────── */
+.spacingScale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.spacingRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.spacingRowMeta {
+  display: flex;
+  gap: var(--space-2);
+  width: 80px;
+  flex-shrink: 0;
+  align-items: baseline;
+}
+
+.spacingLabel {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+  width: 28px;
+}
+
+.spacingPx {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  letter-spacing: 0.02em;
+}
+
+.spacingBarTrack {
+  flex: 1;
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.spacingBar {
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.5;
+  border-radius: var(--radius-sm);
+  transition: width var(--duration-slow) var(--ease-out-expo);
+}
+
+/* ── Radius section ──────────────────────────────────────────────────────── */
+.radiusSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.radiusPreset {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.radiusRow {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.radiusItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.radiusShape {
+  width: 48px;
+  height: 48px;
+  border: 1px solid;
+  transition: border-radius var(--duration-slow) var(--ease-out-expo),
+              background-color var(--duration-slow) var(--ease-out);
+}
+
+.radiusLabel {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.radiusPx {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+}

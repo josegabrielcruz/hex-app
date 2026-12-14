@@ -1,0 +1,50 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--bg);
+}
+
+.art {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--accent);
+  opacity: 0.4;
+  white-space: pre;
+  margin: 0;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--text-3);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.message {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-3);
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.link {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  margin-top: var(--space-2);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.link:hover { opacity: 0.75; }

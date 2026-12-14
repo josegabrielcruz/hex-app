@@ -1,0 +1,163 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 var(--space-5);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.headerScrolled {
+  border-bottom-color: var(--border);
+}
+
+.wordmark {
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.wordmarkVisible {
+  opacity: 1;
+}
+
+.themeToggle {
+  background: none;
+  border: none;
+  font-size: var(--text-xl);
+  color: var(--text-3);
+  line-height: 1;
+  padding: var(--space-1);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.themeToggle:hover { color: var(--text-2); }
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.saveBtn {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 3px 10px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.saveBtn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+/* ── Main ────────────────────────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) var(--space-5) var(--space-9);
+  gap: var(--space-8);
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: var(--space-5) var(--space-4) var(--space-7);
+    gap: var(--space-6);
+  }
+
+  .briefSection {
+    gap: var(--space-3);
+  }
+
+  .asciiLogo {
+    font-size: 11px;
+  }
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  letter-spacing: 0.06em;
+  margin: 0;
+  opacity: 0.7;
+}
+
+.separator {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--border-2);
+  letter-spacing: 0.08em;
+  margin: 0;
+  width: 100%;
+  max-width: var(--max-w);
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ── Brief section — logo + history + prompt grouped tightly ─────────────── */
+.briefSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--max-w);
+}
+
+/* ── ASCII hero mark ─────────────────────────────────────────────────────── */
+.asciiLogo {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--accent-bright);
+  opacity: 0.5;
+  white-space: pre;
+  margin: 0;
+  user-select: none;
+  pointer-events: none;
+  animation: hex-logo-slide var(--duration-base) var(--ease-out-expo) both;
+}
+
+/* each lit pixel materializes with its own random delay */
+.asciiChar {
+  opacity: 0;
+  animation: ascii-char-in 60ms var(--ease-out) forwards;
+}
+
+@keyframes hex-logo-slide {
+  from { transform: translateY(-6px); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes ascii-char-in {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asciiLogo { animation: none; }
+  .asciiChar { animation: none; opacity: 1; }
+}
