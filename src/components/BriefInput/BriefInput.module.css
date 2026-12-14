@@ -87,6 +87,12 @@
   caret-shape: block;
 }
 
+/* Provide a visible focus ring within the terminal context */
+.promptInput:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -1px 0 var(--prompt-cursor);
+}
+
 .generateBtn {
   background: none;
   border: 1px solid rgba(255 255 255 / 0.1);

@@ -150,6 +150,11 @@
   border-bottom: 1px solid var(--border-2);
 }
 
+.hexInput:focus-visible {
+  outline: none;
+  border-bottom: 1px solid var(--accent);
+}
+
 /* ── Stop row ────────────────────────────────────────────────────────────── */
 .stopRow {
   display: flex;

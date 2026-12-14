@@ -197,6 +197,11 @@
     color var(--duration-slow) var(--ease-out);
 }
 
+.input:focus-visible {
+  outline: 1px solid var(--preview-accent);
+  outline-offset: -1px;
+}
+
 .input:focus-within {
   border-color: var(--preview-accent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--preview-accent) 20%, transparent);

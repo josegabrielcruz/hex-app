@@ -9,6 +9,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'http://localhost:3000'
+  ),
   title: 'hex — AI design thinking partner',
   description: 'Describe a brand direction. hex surfaces a design system to react to — colors, typography, spacing, and motion — then refines it through conversation.',
   keywords: ['design system', 'AI', 'design tokens', 'color palette', 'typography', 'brand design'],
@@ -16,11 +21,13 @@ export const metadata: Metadata = {
     title: 'hex — AI design thinking partner',
     description: 'Describe a brand direction. hex surfaces a design system to react to.',
     type: 'website',
+    images: [{ url: '/api/og', width: 1200, height: 630, alt: 'hex — AI design thinking partner' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'hex — AI design thinking partner',
     description: 'Describe a brand direction. hex surfaces a design system to react to.',
+    images: ['/api/og'],
   },
 }
 

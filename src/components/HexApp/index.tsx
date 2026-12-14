@@ -141,7 +141,7 @@ export function HexApp() {
       <main className={styles.main}>
         <div className={styles.briefSection} ref={briefRef}>
           <AsciiLogo className={styles.asciiLogo} />
-          <p aria-hidden="true" className={styles.tagline}>&gt; ai design system studio</p>
+          <h1 className={styles.tagline}>&gt; ai design system studio</h1>
 
           <SavedSystemsPanel
             saved={saved}
