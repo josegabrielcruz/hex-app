@@ -42,8 +42,12 @@ export async function GET(req: Request) {
   const n = sanitize(searchParams.get('n'), '#374151')
 
   const fontBuffer = loadFontSync()
-  const fonts = fontBuffer
-    ? [{ name: 'IBM Plex Mono', data: fontBuffer.buffer as ArrayBuffer, style: 'normal' as const }]
+  // Buffer.buffer is the full shared pool — must slice to the font's exact byte range
+  const fontData = fontBuffer
+    ? fontBuffer.buffer.slice(fontBuffer.byteOffset, fontBuffer.byteOffset + fontBuffer.byteLength) as ArrayBuffer
+    : null
+  const fonts = fontData
+    ? [{ name: 'IBM Plex Mono', data: fontData, style: 'normal' as const }]
     : []
 
   const family = 'IBM Plex Mono'
