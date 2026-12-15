@@ -9,6 +9,7 @@ const ColorSuggestion = z.object({
 
 export const DesignSystemSchema = z.object({
   strategy: z.string().max(400),
+  commentary: z.string().max(600),
 
   primary:   ColorSuggestion,
   secondary: ColorSuggestion,

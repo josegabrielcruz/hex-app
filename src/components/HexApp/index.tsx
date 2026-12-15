@@ -1,13 +1,14 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { SPRING } from '@/lib/springs'
 import { useTheme } from '@/hooks/useTheme'
 import { useMultiPalette } from '@/hooks/useMultiPalette'
-import { useSystemGenerate } from '@/hooks/useSystemGenerate'
+import { useConversation } from '@/hooks/useConversation'
 import { useSavedSystems, decodeSystemFromUrl } from '@/hooks/useSavedSystems'
-import { BriefInput } from '@/components/BriefInput'
+import { ConversationTerminal } from '@/components/ConversationTerminal'
+import { FloatingPrompt } from '@/components/FloatingPrompt'
 import { SavedSystemsPanel } from '@/components/SavedSystemsPanel'
 import { ColorSystemPanel } from '@/components/ColorSystemPanel'
 import { TypographyPanel } from '@/components/TypographyPanel'
@@ -59,58 +60,53 @@ function AsciiLogo({ className }: { className?: string }) {
 
 export function HexApp() {
   const { theme, toggle } = useTheme()
-  const { status, system, partialSeeds, error, generate, reset } = useSystemGenerate()
+  const { turns, currentSystem, status, partialSeeds, error, send, clear } = useConversation()
   const [seeds, setSeeds] = useState<MultiSeeds>(DEFAULT_SEEDS)
-  const [brief, setBrief]   = useState('')
   const { saved, save, remove } = useSavedSystems()
 
   // Hydrate from ?s= share URL on first mount
   useEffect(() => {
     const decoded = decodeSystemFromUrl()
     if (!decoded) return
-    setBrief(decoded.brief)
     setSeeds(decoded.seeds)
-    // Clear the param so refreshing doesn't re-hydrate over user edits
     const url = new URL(window.location.href)
     url.searchParams.delete('s')
     window.history.replaceState(null, '', url.toString())
   }, [])
 
-  // Update seeds when a new system is generated
+  // Sync seeds whenever a new system lands
   useEffect(() => {
-    if (system) {
+    if (currentSystem) {
       setSeeds({
-        primary:   system.primary.hex,
-        secondary: system.secondary.hex,
-        neutral:   system.neutral.hex,
+        primary:   currentSystem.primary.hex,
+        secondary: currentSystem.secondary.hex,
+        neutral:   currentSystem.neutral.hex,
       })
     }
-  }, [system])
-
-  const handleGenerate = useCallback((text: string) => {
-    setBrief(text)
-    generate(text)
-  }, [generate])
+  }, [currentSystem])
 
   const handleSeedChange = useCallback((name: keyof MultiSeeds, hex: string) => {
     setSeeds(prev => ({ ...prev, [name]: hex }))
   }, [])
 
   const handleSave = useCallback(() => {
-    if (system && brief) save(brief, seeds, system)
-  }, [system, brief, seeds, save])
+    const lastTurn = turns[turns.length - 1]
+    if (currentSystem && lastTurn) save(lastTurn.brief, seeds, currentSystem)
+  }, [currentSystem, turns, seeds, save])
 
   const handleRestore = useCallback((entry: SavedSystem) => {
-    setBrief(entry.brief)
     setSeeds(entry.seeds)
   }, [])
 
   const palette = useMultiPalette(seeds)
   const prefersReduced = useReducedMotion()
 
-  // Reveal wordmark + header border once briefSection scrolls out of view
   const briefRef = useRef<HTMLDivElement>(null)
   const [briefInView, setBriefInView] = useState(true)
+
+  const scrollToTerminal = useCallback(() => {
+    briefRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [])
   useEffect(() => {
     const el = briefRef.current
     if (!el) return
@@ -127,7 +123,7 @@ export function HexApp() {
       <header className={`${styles.header} ${!briefInView ? styles.headerScrolled : ''}`}>
         <span className={`${styles.wordmark} ${!briefInView ? styles.wordmarkVisible : ''}`}>#hex</span>
         <div className={styles.headerActions}>
-          {system && brief && (
+          {currentSystem && turns.length > 0 && (
             <button className={styles.saveBtn} onClick={handleSave} aria-label="Save system">
               save
             </button>
@@ -149,16 +145,16 @@ export function HexApp() {
             onDelete={remove}
           />
 
-          <BriefInput
+          <ConversationTerminal
+            turns={turns}
             status={status}
             partialSeeds={partialSeeds}
-            strategy={system?.strategy ?? ''}
             error={error}
-            onGenerate={handleGenerate}
-            onReset={() => { reset(); setBrief(''); setSeeds(DEFAULT_SEEDS) }}
+            onSend={send}
+            onClear={() => { clear(); setSeeds(DEFAULT_SEEDS) }}
           />
 
-          {system && (
+          {currentSystem && (
             <motion.p
               aria-hidden="true"
               className={styles.separator}
@@ -178,18 +174,28 @@ export function HexApp() {
         />
 
         <TypographyPanel
-          typography={system?.typography}
-          spacing={system?.spacing}
-          radius={system?.radius}
+          typography={currentSystem?.typography}
+          spacing={currentSystem?.spacing}
+          radius={currentSystem?.radius}
           primaryColor={seeds.primary}
         />
 
-        <MotionPanel motion={system?.motion} />
+        <MotionPanel motion={currentSystem?.motion} />
 
         <ComponentPreview palette={palette} />
 
-        <ExportPanel seeds={seeds} palette={palette} system={system} />
+        <ExportPanel seeds={seeds} palette={palette} system={currentSystem} />
       </main>
+
+      <AnimatePresence>
+        {!briefInView && turns.length > 0 && (
+          <FloatingPrompt
+            status={status}
+            onSend={send}
+            onScrollToTerminal={scrollToTerminal}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }
