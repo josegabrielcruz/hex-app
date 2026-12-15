@@ -66,7 +66,8 @@ export function useConversation(): UseConversationReturn {
     setPartialSeeds({})
     setError(null)
 
-    if (looksOffTopic(brief)) {
+    // Skip guard on follow-ups — the AI's CONVERSATION RULES handle questions in context
+    if (turnsRef.current.length === 0 && looksOffTopic(brief)) {
       setError('Enter a brand description to explore a design system direction.')
       setStatus('error')
       return

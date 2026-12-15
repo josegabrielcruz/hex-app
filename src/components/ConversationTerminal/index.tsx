@@ -30,12 +30,18 @@ const CHIP_COLOR  = ['make it warmer', 'try a monochromatic palette', 'increase 
 const CHIP_MOTION = ['make it snappier', 'more playful', 'slow and deliberate']
 const CHIP_TONE   = ['more trustworthy', 'more energetic', 'more minimal', 'bolder and louder']
 
-function getFollowUpChips(turnIndex: number): string[] {
-  return [
+// Sentinel label + full query for the first-turn explain chip
+const CHIP_EXPLAIN       = 'explain the design decisions'
+const CHIP_EXPLAIN_QUERY = 'explain the design decisions you made — what does each choice say about the brand, and what should I know as a designer reviewing this system?'
+
+function getFollowUpChips(turnIndex: number, isFirstTurn: boolean): string[] {
+  const chips = [
     CHIP_COLOR[turnIndex  % CHIP_COLOR.length],
     CHIP_MOTION[turnIndex % CHIP_MOTION.length],
     CHIP_TONE[turnIndex   % CHIP_TONE.length],
   ]
+  if (isFirstTurn) chips.push(CHIP_EXPLAIN)
+  return chips
 }
 
 const EXAMPLES = [
@@ -74,13 +80,19 @@ function TurnBlock({ turn }: TurnBlockProps) {
         <span className={styles.promptPrefix} aria-hidden="true">&gt;</span>
         <span className={styles.echoText}>{turn.brief}</span>
       </div>
-      <span className={styles.statusLine}>∎ complete</span>
-      <div className={styles.seedGrid} aria-label={`Turn seeds: ${turn.brief}`}>
-        <SeedRow label="primary"   hex={system.primary.hex} />
-        <SeedRow label="secondary" hex={system.secondary.hex} />
-        <SeedRow label="neutral"   hex={system.neutral.hex} />
+      <div className={styles.aiContent}>
+        <span className={styles.statusLine}>∎ complete</span>
+        <div className={styles.seedGrid} aria-label={`Turn seeds: ${turn.brief}`}>
+          <SeedRow label="primary"   hex={system.primary.hex} />
+          <SeedRow label="secondary" hex={system.secondary.hex} />
+          <SeedRow label="neutral"   hex={system.neutral.hex} />
+          <div className={styles.seedRow}>
+            <span className={styles.seedLabel}>spring</span>
+            <span className={styles.seedMeta}>{system.motion.springPreset}</span>
+          </div>
+        </div>
+        <p className={styles.commentary}>{turn.system.commentary}</p>
       </div>
-      <p className={styles.commentary}>{turn.system.commentary}</p>
     </div>
   )
 }
@@ -98,17 +110,19 @@ function StreamingBlock({ brief, partialSeeds, isLoading }: StreamingBlockProps)
         <span className={styles.promptPrefix} aria-hidden="true">&gt;</span>
         <span className={styles.echoText}>{brief}</span>
       </div>
-      <span className={`${styles.statusLine} ${styles.statusStreaming}`}>
-        ↯ {isLoading ? 'loading' : 'generating'}
-      </span>
-      <div className={styles.seedGrid}>
-        <AnimatePresence>
-          {partialSeeds.primary   && <SeedRow key="p" label="primary"   hex={partialSeeds.primary} />}
-          {partialSeeds.secondary && <SeedRow key="s" label="secondary" hex={partialSeeds.secondary} />}
-          {partialSeeds.neutral   && <SeedRow key="n" label="neutral"   hex={partialSeeds.neutral} />}
-        </AnimatePresence>
+      <div className={styles.aiContent}>
+        <span className={`${styles.statusLine} ${styles.statusStreaming}`}>
+          ↯ {isLoading ? 'loading' : 'generating'}
+        </span>
+        <div className={styles.seedGrid}>
+          <AnimatePresence>
+            {partialSeeds.primary   && <SeedRow key="p" label="primary"   hex={partialSeeds.primary} />}
+            {partialSeeds.secondary && <SeedRow key="s" label="secondary" hex={partialSeeds.secondary} />}
+            {partialSeeds.neutral   && <SeedRow key="n" label="neutral"   hex={partialSeeds.neutral} />}
+          </AnimatePresence>
+        </div>
+        {!isLoading && <AsciiProgress className={styles.progressBar} />}
       </div>
-      {!isLoading && <AsciiProgress className={styles.progressBar} />}
     </div>
   )
 }
@@ -167,8 +181,9 @@ export function ConversationTerminal({
 
   const handleChip = useCallback((chip: string) => {
     if (isActive) return
+    const query = chip === CHIP_EXPLAIN ? CHIP_EXPLAIN_QUERY : chip
     setStreamingBrief(chip)
-    onSend(chip)
+    onSend(query)
   }, [isActive, onSend])
 
   const handleClear = useCallback(() => {
@@ -182,7 +197,7 @@ export function ConversationTerminal({
   useEffect(() => { inputRef.current?.focus() }, [])
 
   const chips = isDone && hasTurns
-    ? getFollowUpChips(turns.length - 1)
+    ? getFollowUpChips(turns.length - 1, turns.length === 1)
     : !hasTurns && !isActive
     ? EXAMPLES
     : null
@@ -287,20 +302,23 @@ export function ConversationTerminal({
             transition={SPRING.gentle}
           >
             <span className={styles.chipsLabel}>{chipsLabel}</span>
-            {chips.map((chip, i) => (
-              <motion.button
-                key={chip}
-                className={styles.chip}
-                onClick={() => handleChip(chip)}
-                initial={prefersReduced ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ ...SPRING.default, delay: i * 0.05 }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {'> '}{chip}
-              </motion.button>
-            ))}
+            {chips.map((chip, i) => {
+              const isExplain = chip === CHIP_EXPLAIN
+              return (
+                <motion.button
+                  key={chip}
+                  className={`${styles.chip} ${isExplain ? styles.chipExplain : ''}`}
+                  onClick={() => handleChip(chip)}
+                  initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ ...SPRING.default, delay: i * 0.05 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  {isExplain ? '? ' : '> '}{chip}
+                </motion.button>
+              )
+            })}
           </motion.div>
         )}
       </AnimatePresence>

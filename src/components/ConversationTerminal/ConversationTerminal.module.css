@@ -70,6 +70,17 @@
   border-top: 1px solid rgba(255 255 255 / 0.06);
 }
 
+/* AI response zone — amber left rule distinguishes output from user input */
+.aiContent {
+  margin-left: calc(var(--space-3) + var(--text-md));
+  padding-left: var(--space-3);
+  border-left: 2px solid rgba(212 160 23 / 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
 /* ── Prompt echo row ─────────────────────────────────────────────────────── */
 .promptRow {
   display: flex;
@@ -95,7 +106,6 @@
   font-size: var(--text-xs);
   color: var(--prompt-dim);
   letter-spacing: 0.08em;
-  padding-left: calc(var(--space-3) + var(--text-md));
 }
 
 .statusStreaming {
@@ -107,7 +117,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding-left: calc(var(--space-3) + var(--text-md));
 }
 
 .seedRow {
@@ -130,6 +139,12 @@
   letter-spacing: 0.03em;
 }
 
+.seedMeta {
+  font-size: var(--text-sm);
+  color: var(--prompt-dim);
+  letter-spacing: 0.03em;
+}
+
 .seedSwatch {
   width: 12px;
   height: 12px;
@@ -142,7 +157,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--prompt-dim);
-  padding-left: calc(var(--space-3) + var(--text-md));
   letter-spacing: 0.03em;
 }
 
@@ -151,8 +165,6 @@
   font-size: var(--text-sm);
   color: var(--prompt-dim);
   line-height: 1.65;
-  padding-left: calc(var(--space-3) + var(--text-md));
-  padding-top: var(--space-1);
 }
 
 /* ── Input area ──────────────────────────────────────────────────────────── */
@@ -264,4 +276,16 @@
   color: var(--prompt-text);
   border-color: rgba(255 255 255 / 0.18);
   background: rgba(255 255 255 / 0.07);
+}
+
+/* Explain chip — amber-tinted to signal "ask a question" vs "make a change" */
+.chipExplain {
+  border-color: rgba(212 160 23 / 0.22);
+  color: rgba(212 160 23 / 0.7);
+}
+
+.chipExplain:hover {
+  border-color: rgba(212 160 23 / 0.5);
+  color: var(--accent);
+  background: rgba(212 160 23 / 0.06);
 }

@@ -133,6 +133,9 @@ CONVERSATION RULES — for follow-up messages after the first generation:
    "Shifted primary from electric blue to warm amber — warmth pulled the hue toward orange at lower chroma."
 3. Reference the trajectory: "Earlier I went bold and electric — here I\'ve pulled back to something steadier."
 4. If the user asks a question rather than requesting a change, answer briefly in "commentary" and return the system unchanged.
-5. Refinements build on the original brief direction unless the user explicitly asks to restart.
-6. The "commentary" field is read in a terminal by a designer. Write it like a collaborator explaining choices, not a system log.
+5. EXCEPTION to rule 4 — if the user asks to "explain the design decisions" or "what does each choice mean" or similar:
+   Write a thorough educational breakdown in "commentary" covering all 4 axes in plain language a novice designer can learn from.
+   Structure: one sentence on color (why these hues, what they signal), one on typography (why this pairing), one on motion (what the spring preset means in practice), one on spacing/radius (how it affects density and feel). Up to 6 sentences total. Return system unchanged.
+6. Refinements build on the original brief direction unless the user explicitly asks to restart.
+7. The "commentary" field is read in a terminal by a designer. Write it like a collaborator, not a system log.
 `
