@@ -70,9 +70,13 @@ function SeedRow({ label, hex }: SeedRowProps) {
   )
 }
 
-interface TurnBlockProps { turn: ConversationTurn }
+interface TurnBlockProps {
+  turn: ConversationTurn
+  isActive: boolean
+  onRestore: () => void
+}
 
-function TurnBlock({ turn }: TurnBlockProps) {
+function TurnBlock({ turn, isActive, onRestore }: TurnBlockProps) {
   const { system } = turn
   return (
     <div className={styles.turnBlock}>
@@ -81,7 +85,13 @@ function TurnBlock({ turn }: TurnBlockProps) {
         <span className={styles.echoText}>{turn.brief}</span>
       </div>
       <div className={styles.aiContent}>
-        <span className={styles.statusLine}>∎ complete</span>
+        <div className={styles.statusRow}>
+          <span className={styles.statusLine}>∎ complete</span>
+          {isActive
+            ? <span className={styles.activeIndicator}>● viewing</span>
+            : <button className={styles.restoreBtn} onClick={onRestore} aria-label="Restore this direction">↺ use this</button>
+          }
+        </div>
         <div className={styles.seedGrid} aria-label={`Turn seeds: ${turn.brief}`}>
           <SeedRow label="primary"   hex={system.primary.hex} />
           <SeedRow label="secondary" hex={system.secondary.hex} />
@@ -136,6 +146,8 @@ interface ConversationTerminalProps {
   error: string | null
   onSend: (brief: string) => void
   onClear: () => void
+  activeSystemId?: string | null
+  onRestoreTurn?: (turnId: string) => void
 }
 
 export function ConversationTerminal({
@@ -145,6 +157,8 @@ export function ConversationTerminal({
   error,
   onSend,
   onClear,
+  activeSystemId,
+  onRestoreTurn,
 }: ConversationTerminalProps) {
   const [brief, setBrief]               = useState('')
   const [streamingBrief, setStreamingBrief] = useState('')
@@ -219,11 +233,16 @@ export function ConversationTerminal({
       <div className={styles.thread} role="log" aria-label="Conversation thread" aria-live="polite">
 
         {!hasTurns && !isActive && !streamingBrief && (
-          <p className={styles.hint}>describe a direction. hex gives you a system to react to.</p>
+          <p className={styles.hint}>describe a direction or ask a design question. hex gives you a system to react to.</p>
         )}
 
         {turns.map(turn => (
-          <TurnBlock key={turn.id} turn={turn} />
+          <TurnBlock
+            key={turn.id}
+            turn={turn}
+            isActive={turn.id === activeSystemId}
+            onRestore={() => onRestoreTurn?.(turn.id)}
+          />
         ))}
 
         {/* In-flight turn — shown while streaming, before it lands in turns[] */}

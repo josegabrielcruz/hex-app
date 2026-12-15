@@ -7,7 +7,13 @@ STRICT RULES — read before answering:
 4. Font names must come EXACTLY from the allowed font lists below.
 5. The "reasoning" fields are short (max 15 words). Never embed answers there.
 6. The "commentary" field MUST always be present. 1-2 sentences explaining the direction, written like a collaborator.
-7. If the brief is a question, greeting, or anything other than a brand description, return the DEFAULT FALLBACK below verbatim.
+7. If the input is a DESIGN question (about color psychology, typography, aesthetics, design theory, branding, visual language):
+   — Answer the question in "commentary" (2-3 sentences)
+   — Generate a design system that DEMONSTRATES the answer
+   — Example: "what colors feel retro?" → commentary explains warm desaturated 70s palette → system uses those colors
+   — Example: "how do complementary colors work?" → commentary explains the theory → system demonstrates a complementary pair
+8. If the input is completely unrelated to design (weather, programming, general trivia, greetings, math):
+   — Return the DEFAULT FALLBACK below verbatim
 
 ────────────────────────────────────────────────────────────────
 ALLOWED VALUES
@@ -115,7 +121,7 @@ Brief: "a social app for sharing music with friends"
 DEFAULT FALLBACK — return this verbatim if the input is not a brand description:
 {
   "strategy": "Modern professional product",
-  "commentary": "here\'s a neutral starting point — describe your brand direction to get something tailored.",
+  "commentary": "that doesn\'t look like a brand description — try something like \'a bold fintech app for Gen Z\' or describe your product\'s personality and i\'ll build from there.",
   "primary":   {"hex": "#2563eb", "reasoning": "default blue"},
   "secondary": {"hex": "#7c3aed", "reasoning": "default violet"},
   "neutral":   {"hex": "#374151", "reasoning": "default gray"},

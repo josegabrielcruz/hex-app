@@ -24,14 +24,6 @@ export interface UseConversationReturn {
   clear: () => void
 }
 
-function looksOffTopic(brief: string): boolean {
-  const lower = brief.toLowerCase().trim()
-  return (
-    /^(what|who|where|when|why|how|can you|please|could you|tell me|explain|write|list|give me|help)/.test(lower) ||
-    lower.endsWith('?')
-  )
-}
-
 // Build a compact history array for the API — assistant content is commentary only
 function buildHistory(turns: ConversationTurn[]) {
   return turns.flatMap(turn => [
@@ -65,13 +57,6 @@ export function useConversation(): UseConversationReturn {
     setStatus('loading')
     setPartialSeeds({})
     setError(null)
-
-    // Skip guard on follow-ups — the AI's CONVERSATION RULES handle questions in context
-    if (turnsRef.current.length === 0 && looksOffTopic(brief)) {
-      setError('Enter a brand description to explore a design system direction.')
-      setStatus('error')
-      return
-    }
 
     try {
       const response = await fetch('/api/suggest', {

@@ -11,7 +11,7 @@ const FALLBACK_SEEDS: MultiSeeds = {
 
 const FALLBACK: DesignSystem = {
   strategy:   'Modern professional product',
-  commentary: "here's a neutral starting point — describe your brand direction to get something tailored.",
+  commentary: "that doesn't look like a brand description — try something like 'a bold fintech app for Gen Z' or describe your product's personality and i'll build from there.",
   primary:    { hex: '#2563eb', reasoning: 'default blue' },
   secondary:  { hex: '#7c3aed', reasoning: 'default violet' },
   neutral:    { hex: '#374151', reasoning: 'default gray' },

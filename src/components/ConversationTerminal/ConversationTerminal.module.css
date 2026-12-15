@@ -112,6 +112,36 @@
   color: var(--accent);
 }
 
+/* ── Status row (status text + restore/viewing affordance) ───────────────── */
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.restoreBtn {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--prompt-dim);
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  padding: 0;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.restoreBtn:hover {
+  color: var(--prompt-text);
+}
+
+.activeIndicator {
+  font-size: var(--text-xs);
+  color: rgba(212 160 23 / 0.5);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
 /* ── Seeds area ──────────────────────────────────────────────────────────── */
 .seedGrid {
   display: flex;

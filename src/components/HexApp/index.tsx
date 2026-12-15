@@ -61,7 +61,8 @@ function AsciiLogo({ className }: { className?: string }) {
 export function HexApp() {
   const { theme, toggle } = useTheme()
   const { turns, currentSystem, status, partialSeeds, error, send, clear } = useConversation()
-  const [seeds, setSeeds] = useState<MultiSeeds>(DEFAULT_SEEDS)
+  const [seeds, setSeeds]           = useState<MultiSeeds>(DEFAULT_SEEDS)
+  const [pinnedTurnId, setPinnedTurnId] = useState<string | null>(null)
   const { saved, save, remove } = useSavedSystems()
 
   // Hydrate from ?s= share URL on first mount
@@ -74,9 +75,10 @@ export function HexApp() {
     window.history.replaceState(null, '', url.toString())
   }, [])
 
-  // Sync seeds whenever a new system lands
+  // Sync seeds on new turn, auto-clear pin so latest is always shown after generation
   useEffect(() => {
     if (currentSystem) {
+      setPinnedTurnId(null)
       setSeeds({
         primary:   currentSystem.primary.hex,
         secondary: currentSystem.secondary.hex,
@@ -85,14 +87,34 @@ export function HexApp() {
     }
   }, [currentSystem])
 
+  // Visual restore: update seeds + pin to a past turn without touching conversation history
+  const handleRestoreTurn = useCallback((turnId: string) => {
+    const turn = turns.find(t => t.id === turnId)
+    if (!turn) return
+    setPinnedTurnId(turnId)
+    setSeeds({
+      primary:   turn.system.primary.hex,
+      secondary: turn.system.secondary.hex,
+      neutral:   turn.system.neutral.hex,
+    })
+  }, [turns])
+
+  const effectiveSystem = pinnedTurnId
+    ? (turns.find(t => t.id === pinnedTurnId)?.system ?? currentSystem)
+    : currentSystem
+
+  const activeSystemId = pinnedTurnId ?? turns[turns.length - 1]?.id ?? null
+
   const handleSeedChange = useCallback((name: keyof MultiSeeds, hex: string) => {
     setSeeds(prev => ({ ...prev, [name]: hex }))
   }, [])
 
   const handleSave = useCallback(() => {
-    const lastTurn = turns[turns.length - 1]
-    if (currentSystem && lastTurn) save(lastTurn.brief, seeds, currentSystem)
-  }, [currentSystem, turns, seeds, save])
+    const activeTurn = pinnedTurnId
+      ? turns.find(t => t.id === pinnedTurnId)
+      : turns[turns.length - 1]
+    if (effectiveSystem && activeTurn) save(activeTurn.brief, seeds, effectiveSystem)
+  }, [effectiveSystem, pinnedTurnId, turns, seeds, save])
 
   const handleRestore = useCallback((entry: SavedSystem) => {
     setSeeds(entry.seeds)
@@ -123,7 +145,7 @@ export function HexApp() {
       <header className={`${styles.header} ${!briefInView ? styles.headerScrolled : ''}`}>
         <span className={`${styles.wordmark} ${!briefInView ? styles.wordmarkVisible : ''}`}>#hex</span>
         <div className={styles.headerActions}>
-          {currentSystem && turns.length > 0 && (
+          {effectiveSystem && turns.length > 0 && (
             <button className={styles.saveBtn} onClick={handleSave} aria-label="Save system">
               save
             </button>
@@ -151,10 +173,12 @@ export function HexApp() {
             partialSeeds={partialSeeds}
             error={error}
             onSend={send}
-            onClear={() => { clear(); setSeeds(DEFAULT_SEEDS) }}
+            onClear={() => { clear(); setSeeds(DEFAULT_SEEDS); setPinnedTurnId(null) }}
+            activeSystemId={activeSystemId}
+            onRestoreTurn={handleRestoreTurn}
           />
 
-          {currentSystem && (
+          {effectiveSystem && (
             <motion.p
               aria-hidden="true"
               className={styles.separator}
@@ -174,17 +198,17 @@ export function HexApp() {
         />
 
         <TypographyPanel
-          typography={currentSystem?.typography}
-          spacing={currentSystem?.spacing}
-          radius={currentSystem?.radius}
+          typography={effectiveSystem?.typography}
+          spacing={effectiveSystem?.spacing}
+          radius={effectiveSystem?.radius}
           primaryColor={seeds.primary}
         />
 
-        <MotionPanel motion={currentSystem?.motion} />
+        <MotionPanel motion={effectiveSystem?.motion} />
 
         <ComponentPreview palette={palette} />
 
-        <ExportPanel seeds={seeds} palette={palette} system={currentSystem} />
+        <ExportPanel seeds={seeds} palette={palette} system={effectiveSystem} />
       </main>
 
       <AnimatePresence>
