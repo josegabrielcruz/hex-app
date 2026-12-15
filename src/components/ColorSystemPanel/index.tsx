@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { SPRING } from '@/lib/springs'
-import { passingPairs } from '@/lib/contrast'
+import { passingPairs, contrastRatio } from '@/lib/contrast'
 import type { UseMultiPaletteResult } from '@/hooks/useMultiPalette'
 import type { ColorStop, MultiSeeds } from '@/types'
 import styles from './ColorSystemPanel.module.css'
@@ -139,6 +139,46 @@ function ScaleDisplay({ name, seed, palette, mode, onSeedChange, staggerDelay }:
   )
 }
 
+// ─── Accessibility pairings ──────────────────────────────────────────────────
+
+function AccessibilitySection({ palette, mode }: { palette: UseMultiPaletteResult; mode: ScaleMode }) {
+  const pScale = mode === 'light' ? palette.primary.lightScale : palette.primary.darkScale
+  const nScale = mode === 'light' ? palette.neutral.lightScale : palette.neutral.darkScale
+
+  const bg   = nScale.stops[0].hex   // neutral-50: near-white in light, near-black in dark
+  const p600 = pScale.stops[6].hex
+  const p700 = pScale.stops[7].hex
+  const p800 = pScale.stops[8].hex
+
+  const pairings = [
+    { fg: p800, bg, fgLabel: 'primary-800', bgLabel: 'bg' },
+    { fg: p700, bg, fgLabel: 'primary-700', bgLabel: 'bg' },
+    { fg: p600, bg, fgLabel: 'primary-600', bgLabel: 'bg' },
+    { fg: bg,   bg: p600, fgLabel: 'bg',    bgLabel: 'primary-600' },
+  ].map(({ fg, bg: bgColor, fgLabel, bgLabel }) => {
+    const ratio = Math.round(contrastRatio(fg, bgColor) * 10) / 10
+    return { fg, bgColor, fgLabel, bgLabel, ratio, passAAA: ratio >= 7.0, passAA: ratio >= 4.5 }
+  })
+
+  return (
+    <div className={styles.accessSection}>
+      <span className={styles.accessTitle}>accessibility</span>
+      <div className={styles.accessPairs}>
+        {pairings.map(({ fg, bgColor, fgLabel, bgLabel, ratio, passAAA, passAA }) => (
+          <div key={`${fgLabel}-${bgLabel}`} className={styles.accessPair}>
+            <span className={styles.accessSwatch} style={{ background: bgColor, color: fg }} aria-hidden="true">Aa</span>
+            <span className={styles.accessLabel}>{fgLabel} / {bgLabel}</span>
+            <span className={styles.accessRatio}>{ratio}:1</span>
+            <span className={`${styles.accessBadge} ${passAAA ? styles.badgeAAA : passAA ? styles.badgeAA : styles.badgeFail}`}>
+              {passAAA ? 'AAA' : passAA ? 'AA' : 'fail'}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 // ─── Main panel ───────────────────────────────────────────────────────────────
 
 interface ColorSystemPanelProps {
@@ -202,6 +242,8 @@ export function ColorSystemPanel({ seeds, palette, onSeedChange }: ColorSystemPa
           ))}
         </motion.div>
       </AnimatePresence>
+
+      <AccessibilitySection palette={palette} mode={mode} />
     </motion.div>
   )
 }

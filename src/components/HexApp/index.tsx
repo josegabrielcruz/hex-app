@@ -161,6 +161,28 @@ export function HexApp() {
           <AsciiLogo className={styles.asciiLogo} />
           <h1 className={styles.tagline}>&gt; design thinking partner</h1>
 
+          <AnimatePresence>
+            {turns.length === 0 && (
+              <motion.div
+                className={styles.hero}
+                initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ ...SPRING.gentle, delay: 0.15 }}
+              >
+                <p className={styles.heroPitch}>
+                  describe a direction or ask a design question &mdash; hex generates a complete
+                  design system to react to. refine through conversation until it&apos;s right.
+                </p>
+                <div className={styles.heroFeatures} aria-label="Key features">
+                  {['OKLCH color scales', 'live type &amp; motion preview', 'export CSS · Tailwind · Figma'].map(f => (
+                    <span key={f} className={styles.heroFeature} dangerouslySetInnerHTML={{ __html: `▪ ${f}` }} />
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <SavedSystemsPanel
             saved={saved}
             onRestore={handleRestore}
@@ -206,7 +228,12 @@ export function HexApp() {
 
         <MotionPanel motion={effectiveSystem?.motion} />
 
-        <ComponentPreview palette={palette} />
+        <ComponentPreview
+          palette={palette}
+          typography={effectiveSystem?.typography}
+          radius={effectiveSystem?.radius}
+          springPreset={effectiveSystem?.motion.springPreset}
+        />
 
         <ExportPanel seeds={seeds} palette={palette} system={effectiveSystem} />
       </main>

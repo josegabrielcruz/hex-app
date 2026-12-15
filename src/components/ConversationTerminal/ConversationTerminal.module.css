@@ -180,6 +180,8 @@
   height: 12px;
   border-radius: 2px;
   flex-shrink: 0;
+  /* ring keeps dark swatches visible on the dark terminal background */
+  box-shadow: 0 0 0 1px rgba(255 255 255 / 0.14);
 }
 
 /* ── Progress bar ────────────────────────────────────────────────────────── */

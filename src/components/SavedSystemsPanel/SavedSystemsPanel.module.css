@@ -44,6 +44,7 @@
   height: 8px;
   border-radius: 50%;
   display: block;
+  box-shadow: 0 0 0 1px var(--border-2);
 }
 
 /* ── Brief button ────────────────────────────────────────────────────────── */

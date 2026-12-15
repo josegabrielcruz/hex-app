@@ -193,3 +193,96 @@
 .stop:hover .stopLabel {
   opacity: 1;
 }
+
+/* ── Accessibility pairings ──────────────────────────────────────────────── */
+.accessSection {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.accessTitle {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+}
+
+.accessPairs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.accessPair {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.accessSwatch {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  width: 32px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  user-select: none;
+  border: 1px solid rgba(0 0 0 / 0.08);
+}
+
+.accessLabel {
+  font-size: var(--text-xs);
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+  flex: 1;
+}
+
+.accessRatio {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 44px;
+  text-align: right;
+}
+
+.accessBadge {
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  min-width: 36px;
+  text-align: center;
+}
+
+.badgeAAA {
+  background: rgba(34 197 94 / 0.1);
+  color: rgb(21 128 61);
+  border: 1px solid rgba(34 197 94 / 0.2);
+}
+
+.badgeAA {
+  background: rgba(101 163 13 / 0.08);
+  color: rgb(63 98 18);
+  border: 1px solid rgba(101 163 13 / 0.18);
+}
+
+.badgeFail {
+  background: rgba(239 68 68 / 0.08);
+  color: rgb(185 28 28);
+  border: 1px solid rgba(239 68 68 / 0.15);
+}
+
+[data-theme='dark'] .badgeAAA { color: rgb(134 239 172); }
+[data-theme='dark'] .badgeAA  { color: rgb(163 230 53); }
+[data-theme='dark'] .badgeFail { color: rgb(252 165 165); }
