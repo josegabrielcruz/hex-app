@@ -29,6 +29,14 @@ export const metadata: Metadata = {
     description: 'Describe a brand direction. hex surfaces a design system to react to.',
     images: ['/api/og'],
   },
+  icons: {
+    icon: [
+      {
+        url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🔮</text></svg>',
+        type: 'image/svg+xml',
+      },
+    ],
+  },
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
